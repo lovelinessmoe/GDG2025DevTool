@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome DevTools MCP Server - Google DevFest Beijing 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .abstract-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .abstract-shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .shape1 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(45deg, #fff, transparent);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            top: 15%;
+            left: 10%;
+            animation: rotate 20s infinite linear;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #4285f4, transparent);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            bottom: 20%;
+            right: 15%;
+            animation: rotate 25s infinite linear reverse;
+        }
+
+        .shape3 {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(225deg, #34a853, transparent);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            top: 50%;
+            right: 25%;
+            animation: rotate 30s infinite linear;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 25px 0 15px 0;
+            opacity: 0.95;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            opacity: 0.95;
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .code-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            overflow-x: auto;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .content-section {
+                padding: 30px 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="abstract-bg">
+        <div class="abstract-shape shape1"></div>
+        <div class="abstract-shape shape2"></div>
+        <div class="abstract-shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回首页</a>
+        
+        <h1>🔧 Chrome DevTools MCP Server</h1>
+
+        <div class="content-section">
+            <h2>💡 什么是 MCP？</h2>
+            <p>
+                <strong>MCP（Model Context Protocol）</strong>是一个开放协议，旨在标准化 AI 应用与外部数据源和工具之间的连接方式。
+                它让 AI 助手能够安全、可控地访问各种资源和执行操作。
+            </p>
+            <div class="highlight-box">
+                <p><strong>MCP 的核心优势：</strong></p>
+                <ul>
+                    <li>统一的接口标准，简化 AI 工具集成</li>
+                    <li>安全的权限控制和数据访问机制</li>
+                    <li>可扩展的架构，支持自定义工具</li>
+                    <li>跨平台兼容，支持多种 AI 模型</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🚀 Chrome DevTools MCP Server</h2>
+            <p>
+                <strong>Chrome DevTools MCP Server</strong> 是一个创新的 MCP 实现，它将 Chrome DevTools Protocol (CDP) 
+                的强大功能通过 MCP 协议暴露给 AI 助手，实现了 AI 驱动的浏览器自动化。
+            </p>
+
+            <h3>核心功能</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🌐 页面控制</h4>
+                    <p>导航、刷新、截图、获取页面快照</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🖱️ 元素交互</h4>
+                    <p>点击、输入、悬停、拖拽等操作</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔍 网络监控</h4>
+                    <p>查看请求、响应、性能数据</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 性能分析</h4>
+                    <p>性能追踪、Core Web Vitals 评估</p>
+                </div>
+                <div class="feature-card">
+                    <h4>💻 控制台访问</h4>
+                    <p>查看日志、执行 JavaScript 代码</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 样式调试</h4>
+                    <p>检查元素、修改样式、调试布局</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🎯 应用场景</h2>
+            <ul>
+                <li><strong>自动化测试：</strong>让 AI 理解测试需求，自动生成和执行测试用例</li>
+                <li><strong>网页调试：</strong>通过自然语言描述问题，AI 帮助定位和修复 bug</li>
+                <li><strong>性能优化：</strong>AI 分析性能数据，提供优化建议</li>
+                <li><strong>可访问性检查：</strong>自动检测和改进网页的可访问性</li>
+                <li><strong>UI/UX 测试：</strong>模拟用户行为，验证交互流程</li>
+                <li><strong>数据抓取：</strong>智能提取网页内容和结构化数据</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>🛠️ 技术架构</h2>
+            <p>Chrome DevTools MCP Server 基于以下技术栈构建：</p>
+            <ul>
+                <li><strong>Chrome DevTools Protocol (CDP)：</strong>Chrome 浏览器的底层调试协议</li>
+                <li><strong>Model Context Protocol (MCP)：</strong>AI 工具集成的标准协议</li>
+                <li><strong>Puppeteer/Playwright：</strong>浏览器自动化库</li>
+                <li><strong>Node.js：</strong>服务端运行环境</li>
+            </ul>
+
+            <div class="code-box">
+// 示例：AI 通过 MCP 控制浏览器<br>
+AI: "请打开 example.com 并截图"<br>
+→ MCP Server 执行：<br>
+&nbsp;&nbsp;1. navigate_page(url: "example.com")<br>
+&nbsp;&nbsp;2. take_screenshot()<br>
+→ 返回截图给 AI 分析
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🌟 Workshop 收获</h2>
+            <p>通过本次 DevFest Workshop，你将学习到：</p>
+            <ul>
+                <li>MCP 协议的工作原理和设计理念</li>
+                <li>如何配置和使用 Chrome DevTools MCP Server</li>
+                <li>AI 驱动的浏览器自动化实践</li>
+                <li>构建自定义 MCP 工具的方法</li>
+                <li>实际项目中的应用案例和最佳实践</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>🔗 相关资源</h2>
+            <ul>
+                <li>MCP 官方文档：<a href="https://modelcontextprotocol.io" style="color: #fff; text-decoration: underline;">modelcontextprotocol.io</a></li>
+                <li>Chrome DevTools Protocol：<a href="https://chromedevtools.github.io/devtools-protocol/" style="color: #fff; text-decoration: underline;">chromedevtools.github.io</a></li>
+                <li>GitHub 仓库：探索开源实现和示例代码</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

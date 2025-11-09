@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDG & DevFest - Google DevFest Beijing 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #fbbc04 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .abstract-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .abstract-shape {
+            position: absolute;
+            opacity: 0.08;
+        }
+
+        .shape1 {
+            width: 400px;
+            height: 400px;
+            background: #fff;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 5%;
+            right: 10%;
+            animation: morph 15s infinite ease-in-out;
+        }
+
+        .shape2 {
+            width: 300px;
+            height: 300px;
+            background: #ea4335;
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            bottom: 10%;
+            left: 5%;
+            animation: morph 20s infinite ease-in-out reverse;
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                transform: rotate(0deg);
+            }
+            50% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+                transform: rotate(180deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            opacity: 0.95;
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .content-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="abstract-bg">
+        <div class="abstract-shape shape1"></div>
+        <div class="abstract-shape shape2"></div>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回首页</a>
+        
+        <h1>🌏 GDG & DevFest</h1>
+
+        <div class="content-section">
+            <h2>🎯 什么是 GDG？</h2>
+            <p>
+                <strong>GDG（Google Developer Groups）</strong>是 Google 官方支持的全球开发者社区网络。
+                GDG 汇聚了对 Google 技术充满热情的开发者，通过组织技术分享、工作坊、黑客松等活动，
+                促进知识交流和技术创新。
+            </p>
+            <ul>
+                <li>全球超过 1000 个 GDG 社区</li>
+                <li>覆盖 140+ 个国家和地区</li>
+                <li>数百万开发者参与其中</li>
+                <li>涵盖 Android、Web、Cloud、AI/ML 等技术领域</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>🎉 DevFest 是什么？</h2>
+            <p>
+                <strong>DevFest</strong> 是 GDG 社区每年举办的最大规模技术活动，通常在每年的第四季度举行。
+                这是一个面向所有开发者的技术盛会，汇集了最新的 Google 技术、行业趋势和实践经验。
+            </p>
+            
+            <div class="highlight-box">
+                <p><strong>DevFest 的特色：</strong></p>
+                <ul>
+                    <li>技术演讲：来自 Google 专家和行业领袖的分享</li>
+                    <li>动手实践：Workshop 和 Codelab 让你亲自体验新技术</li>
+                    <li>社区交流：与志同道合的开发者建立联系</li>
+                    <li>最新技术：了解 Google 最新的产品和技术动态</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🏙️ GDG Beijing</h2>
+            <p>
+                <strong>GDG Beijing</strong> 是中国最活跃的 Google 开发者社区之一，致力于为北京地区的开发者
+                提供学习、交流和成长的平台。社区定期举办技术分享会、工作坊和社交活动。
+            </p>
+            <p>
+                本次 <strong>DevFest Beijing 2025</strong> 聚焦于前沿技术，特别是 AI 与开发工具的结合，
+                通过 Chrome DevTools MCP Server Workshop，让开发者体验 AI 驱动的浏览器自动化新范式。
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>🔗 了解更多</h2>
+            <ul>
+                <li>GDG 官网：<a href="https://developers.google.com/community/gdg" style="color: #fff; text-decoration: underline;">developers.google.com/community/gdg</a></li>
+                <li>DevFest 官网：<a href="https://devfest.withgoogle.com" style="color: #fff; text-decoration: underline;">devfest.withgoogle.com</a></li>
+                <li>GDG Beijing：关注本地社区获取最新活动信息</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
